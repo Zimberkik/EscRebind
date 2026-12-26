@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "escrebind",
+  "version": "${version}",
+  "name": "Esc Rebind",
+  "description": "Меню паузы открывается только по тройному нажатию Esc — одиночное и двойное больше не выбивают из игры. Клавиша-тумблер (по умолчанию Delete) включает и выключает мод на ходу.",
+  "authors": ["Zim"],
+  "license": "MIT",
+  "icon": "assets/escrebind/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["com.zim.escrebind.EscRebindClient"]
+  },
+  "mixins": ["escrebind.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "fabric-api": "*",
+    "minecraft": "~${mcver}",
+    "java": ">=21"
+  }
+}

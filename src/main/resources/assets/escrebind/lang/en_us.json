@@ -1,0 +1,7 @@
+{
+  "key.escrebind.toggle": "Esc Rebind: on/off",
+  "category.escrebind": "Esc Rebind",
+  "key.category.escrebind.main": "Esc Rebind",
+  "escrebind.on": "Esc Rebind: ON — pause menu on triple Esc",
+  "escrebind.off": "Esc Rebind: OFF — vanilla Esc"
+}

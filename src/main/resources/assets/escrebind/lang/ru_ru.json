@@ -1,0 +1,7 @@
+{
+  "key.escrebind.toggle": "Esc Rebind: вкл/выкл",
+  "category.escrebind": "Esc Rebind",
+  "key.category.escrebind.main": "Esc Rebind",
+  "escrebind.on": "Esc Rebind: включён — пауза по тройному Esc",
+  "escrebind.off": "Esc Rebind: выключен — Esc как в ванили"
+}

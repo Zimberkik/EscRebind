@@ -1,0 +1,61 @@
+plugins {
+    id 'fabric-loom' version '1.20.2'
+}
+
+// Версия игры выбирается свойством: -Pmcver=1.21.11 (по умолчанию 1.21.4)
+def mcver = (project.findProperty('mcver') ?: '1.21.4').toString()
+
+def targets = [
+        '1.21.4' : [yarn: '1.21.4+build.8',  loader: '0.16.10', fapi: '0.110.5+1.21.4'],
+        '1.21.11': [yarn: '1.21.11+build.6', loader: '0.19.2',  fapi: '0.141.7+1.21.11']
+]
+
+def t = targets[mcver]
+if (t == null) {
+    throw new GradleException("Неизвестная версия Minecraft: ${mcver}. Доступно: ${targets.keySet()}")
+}
+
+version = "${project.mod_version}+${mcver}"
+group = project.maven_group
+
+base {
+    archivesName = project.archives_base_name
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${mcver}"
+    mappings "net.fabricmc:yarn:${t.yarn}:v2"
+    modImplementation "net.fabricmc:fabric-loader:${t.loader}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${t.fapi}"
+}
+
+sourceSets {
+    main {
+        java {
+            srcDirs = ['src/main/java', "src/versions/${mcver}/java"]
+        }
+    }
+}
+
+processResources {
+    inputs.property "version", project.version
+    inputs.property "mcver", mcver
+    filesMatching("fabric.mod.json") {
+        expand "version": project.version, "mcver": mcver
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.release = 21
+    it.options.encoding = 'UTF-8'
+}
+
+java {
+    withSourcesJar()
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}
