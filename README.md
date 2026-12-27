@@ -49,3 +49,6 @@ C:\Gradle\gradle-9.9.4\bin\gradle.bat build "-Pmcver=1.21.4"
 ## Иконка
 
 `tools/make-icon.ps1` рисует `src/main/resources/assets/escrebind/icon.png` (512x512, System.Drawing).
+## Лицензия
+
+MIT — делай что хочешь, только сохраняй копирайт. См. [LICENSE](LICENSE).
